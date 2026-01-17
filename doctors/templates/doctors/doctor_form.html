@@ -1,0 +1,7 @@
+<h1>Добавить врача</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{% url 'doctor_list' %}">Назад к списку врачей</a>

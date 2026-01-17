@@ -1,0 +1,16 @@
+/* Фон түсүн өзгөртүү */
+body {
+    background-color: #f0f4f7;
+}
+
+/* Header текстин өзгөртүү */
+#header {
+    background-color: #005f73;
+    color: white;
+}
+
+/* Table көрүнүшүн жакшыртуу */
+table {
+    border-radius: 8px;
+    border-collapse: separate;
+}

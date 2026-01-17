@@ -1,0 +1,22 @@
+<h1>Список врачей</h1>
+<a href="{% url 'doctor_add' %}">Добавить врача</a>
+<table border="1">
+    <tr>
+        <th>ФИО</th>
+        <th>Email</th>
+        <th>Специализация</th>
+        <th>Телефон</th>
+        <th>Адрес</th>
+        <th>Пол</th>
+    </tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.full_name }}</td>
+        <td>{{ doctor.email }}</td>
+        <td>{{ doctor.specialization }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>{{ doctor.address }}</td>
+        <td>{{ doctor.get_gender_display }}</td>
+    </tr>
+    {% endfor %}
+</table>

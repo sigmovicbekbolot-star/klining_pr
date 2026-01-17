@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Список пациентов</h1>
+<a href="{% url 'patient_create' %}" class="btn btn-primary mb-3">Добавить пациента</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Пол</th>
+            <th>Телефон</th>
+            <th>Адрес</th>
+            <th>Жалобы</th>
+            <th>Врач</th>
+            <th>Дата</th>
+            <th>Время</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.full_name }}</td>
+            <td>{{ patient.get_gender_display }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.address }}</td>
+            <td>{{ patient.complaints }}</td>
+            <td>{{ patient.doctor.full_name }}</td>
+            <td>{{ patient.appointment_date }}</td>
+            <td>{{ patient.appointment_time }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">Пациентов нет</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
